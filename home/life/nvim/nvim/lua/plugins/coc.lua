@@ -45,6 +45,7 @@ return {
       'coc-clangd',
       '@ph_chen/coc-nix',
       '@statiolake/coc-sumneko-lua',
+      'coc-translator',
     }
   end,
 }
