@@ -44,6 +44,7 @@ in
     ./life/life.nix
     ./devel/agent.nix
     ./devel/devel.nix
+    ./devel/lazygit.nix
     ./devel/proxy.nix
     ./bili.nix
   ];
