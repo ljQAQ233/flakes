@@ -142,6 +142,7 @@
       "sublime-merge"
       "qq"
       "vscode"
+      "wpsoffice"
     ];
   environment = {
     # List packages installed in system profile. To search, run:

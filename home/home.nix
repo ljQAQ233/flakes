@@ -60,6 +60,8 @@ in
     zip
     ffmpeg
     wf-recorder
+    # useful and simple on Linux :)
+    wpsoffice
   ];
 
   services.kd.enable = true;
