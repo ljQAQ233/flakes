@@ -12,6 +12,6 @@
       package = pkgs.catppuccin-cursors.mochaDark;
       size = 24;
     };
-    xdg.configFile."hypr/hyprland.conf".source = ./hyprland.conf;
+    xdg.configFile."hypr/hyprland.lua".source = ./hyprland.lua;
   };
 }
