@@ -15,7 +15,7 @@ in
 
   programs.firefox = {
     enable = true;
-    configPath = "${config.xdg.configHome}.mozilla/firefox";
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
     policies = {
       DisplayMenuBar = "never";
       ExtensionSettings = {
@@ -24,9 +24,12 @@ in
         };
       };
     };
-    profiles.default.settings = {
-      "sidebar.verticalTabs" = true;
-      "browser.tabs.tabmanager.enabled" = false;
+    profiles.default = {
+      path = "cycp1rg5.default";
+      settings = {
+        "sidebar.verticalTabs" = true;
+        "browser.tabs.tabmanager.enabled" = false;
+      };
     };
   };
 }
