@@ -142,6 +142,8 @@
       "vscode"
       "todesk"
       "wpsoffice"
+      "steam"
+      "steam-unwrapped"
     ];
   environment = {
     # List packages installed in system profile. To search, run:
