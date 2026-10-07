@@ -187,6 +187,7 @@
   };
 
   # gui
+  programs.uwsm.enable = true;
   programs.waybar.enable = true;
   programs.hyprland.enable = true;
   security.rtkit.enable = true;

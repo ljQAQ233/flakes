@@ -18,7 +18,7 @@
       syntaxHighlighting.enable = true;
       loginExtra = ''
         if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-          exec start-hyprland
+          exec uwsm start hyprland.desktop
         fi
       '';
       completionInit = "autoload -U compinit && compinit -C";
