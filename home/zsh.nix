@@ -31,6 +31,9 @@
         (lib.mkAfter "alias n=fastfetch")
         (lib.mkAfter "alias nz='nix-shell --run zsh'")
         (lib.mkAfter "export MANPAGER='nvim +Man\\!'")
+        (lib.mkAfter ''
+          alias glo="git log --oneline --color=always | fzf --ansi --no-sort --reverse --multi --preview 'git show --color=always {1}'"
+        '')
       ];
     };
   };

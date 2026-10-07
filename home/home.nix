@@ -50,6 +50,7 @@ in
   ];
 
   home.packages = with pkgs; [
+    fzf
     tree
     htop
     awww
