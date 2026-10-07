@@ -39,6 +39,12 @@ in
     JAVA_TOOL_OPTIONS = "-Dflatlaf.uiScale=1.6";
   };
 
+  xdg.portal.enable = true;
+  xdg.portal.extraPortals = [
+    pkgs.xdg-desktop-portal-hyprland
+    pkgs.xdg-desktop-portal-gtk
+  ];
+
   imports = [
     ./zsh.nix
     ./life/life.nix
