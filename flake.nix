@@ -18,6 +18,7 @@
     }@inputs:
     let
       system = "x86_64-linux";
+      my = import ./myconfig.nix;
       flakeDir = "/home/maouai233/flakes/";
       specialArgs = { inherit inputs flakeDir; };
       extraSpecialArgs = { inherit inputs flakeDir; };
@@ -29,6 +30,8 @@
           inherit system;
           modules = [
             ./nixos/configuration.nix
+            ./nixos/my-frame.nix
+            { inherit my; }
             home-manager.nixosModules.home-manager
             {
               nixpkgs.overlays = [
@@ -42,6 +45,8 @@
                 users.maouai233 = {
                   imports = [
                     ./home/home.nix
+                    ./nixos/my-frame.nix
+                    { inherit my; }
                   ]
                   ++ (import ./modules);
                 };

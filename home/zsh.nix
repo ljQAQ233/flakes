@@ -3,6 +3,15 @@
   lib,
   ...
 }:
+let
+  wm-starter =
+    if config.my.wm == "hyprland" then
+      "uwsm start hyprland.desktop"
+    else if config.my.wm == "niri" then
+      "niri-session -l"
+    else
+      "zsh";
+in
 {
   config = {
     programs.zsh = {
@@ -18,7 +27,7 @@
       syntaxHighlighting.enable = true;
       loginExtra = ''
         if [ -z "$WAYLAND_DISPLAY" ] && [ "$(tty)" = "/dev/tty1" ]; then
-          exec uwsm start hyprland.desktop
+          exec ${wm-starter}
         fi
       '';
       completionInit = "autoload -U compinit && compinit -C";

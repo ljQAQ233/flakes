@@ -20,12 +20,14 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.timeout = 1;
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Enable networking
   networking.networkmanager.enable = true;
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   # Set your time zone.
   time.timeZone = "Asia/Shanghai";
@@ -187,9 +189,10 @@
   };
 
   # gui
-  programs.uwsm.enable = true;
   programs.waybar.enable = true;
-  programs.hyprland.enable = true;
+  programs.niri.enable = (config.my.wm == "niri");
+  programs.uwsm.enable = (config.my.wm == "hyprland");
+  programs.hyprland.enable = (config.my.wm == "hyprland");
   security.rtkit.enable = true;
   services.pipewire = {
     enable = true;

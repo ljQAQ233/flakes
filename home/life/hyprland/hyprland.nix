@@ -1,9 +1,11 @@
 {
+  lib,
   pkgs,
+  config,
   ...
 }:
 {
-  config = {
+  config = lib.mkIf (config.my.wm == "hyprland") {
     home.packages = with pkgs; [
       catppuccin-cursors
     ];

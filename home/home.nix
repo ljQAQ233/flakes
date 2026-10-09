@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }:
 let
@@ -41,8 +42,8 @@ in
 
   xdg.portal.enable = true;
   xdg.portal.extraPortals = [
-    pkgs.xdg-desktop-portal-hyprland
     pkgs.xdg-desktop-portal-gtk
+    (lib.mkIf (config.my.wm == "hyprland") pkgs.xdg-desktop-portal-hyprland)
   ];
 
   imports = [
@@ -59,7 +60,6 @@ in
     fzf
     tree
     htop
-    awww
     imv
     go-musicfox
     flameshot
@@ -72,6 +72,7 @@ in
   ];
 
   services.kd.enable = true;
+  services.awww.enable = true;
 
   programs.obs-studio = {
     enable = true;
