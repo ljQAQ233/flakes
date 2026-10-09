@@ -2,7 +2,7 @@
   "layer": "top",
   "position": "top",
   "exclusive": true,
-  "height": 32,
+  "height": 41,
   "modules-left": ["custom/launcher", "hyprland/workspaces"],
   "modules-center": ["clock"],
   "modules-right": ["hyprland/submap", "custom/wallpaper", "network", "battery"],
@@ -43,3 +43,4 @@
     "tooltip": true,
   },
 }
+
