@@ -1,0 +1,10 @@
+binds {
+    Mod+Grave { spawn "nscratch" "-id" "float-kitty" "-s" "kitty --app-id float-kitty"; }
+}
+
+window-rule {
+    match app-id=r#"^float-kitty$"#
+    open-floating true
+    default-column-width { proportion 0.7; }
+    default-window-height { proportion 0.7; }
+}

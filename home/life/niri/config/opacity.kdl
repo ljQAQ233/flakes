@@ -1,0 +1,27 @@
+window-rule {
+    geometry-corner-radius 3
+    clip-to-geometry true
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+blur {
+    passes 2
+    offset 3
+}
+    
+window-rule {
+    match is-active=true
+    opacity 0.96
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.9
+}
+
+window-rule {
+    match is-floating=true
+}
