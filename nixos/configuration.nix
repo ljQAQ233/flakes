@@ -11,6 +11,17 @@
 }:
 
 {
+  nixpkgs = {
+    overlays = [
+      inputs.self.overlays.additions
+      inputs.self.overlays.overrides
+      inputs.self.overlays.stable-pkgs
+    ];
+    config = {
+      allowUnfree = true;
+    };
+  };
+
   imports = [
     # Include the results of the hardware scan.
     ./virtualisation.nix
@@ -135,19 +146,6 @@
   programs.zsh.enable = true;
   services.getty.autologinUser = "maouai233";
 
-  # Allow limited unfree softwares
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "fcitx5-pinyin-moegirl"
-      "sublime-merge"
-      "qq"
-      "vscode"
-      "todesk"
-      "wpsoffice"
-      "steam"
-      "steam-unwrapped"
-    ];
   environment = {
     # List packages installed in system profile. To search, run:
     # $ nix search wget

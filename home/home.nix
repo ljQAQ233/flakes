@@ -1,4 +1,5 @@
 {
+  inputs,
   config,
   pkgs,
   lib,
@@ -9,6 +10,29 @@ let
   HOME = "/home/${USER}";
 in
 {
+  nixpkgs = {
+    overlays = [
+      inputs.self.overlays.additions
+      inputs.self.overlays.overrides
+      inputs.self.overlays.stable-pkgs
+    ];
+    # Allow limited unfree softwares
+    config = {
+      allowUnfreePredicate =
+        pkg:
+        builtins.elem (lib.getName pkg) [
+          "fcitx5-pinyin-moegirl"
+          "sublime-merge"
+          "qq"
+          "vscode"
+          "todesk"
+          "wpsoffice"
+          "steam"
+          "steam-unwrapped"
+        ];
+    };
+  };
+
   home.username = USER;
   home.homeDirectory = HOME;
 

@@ -82,11 +82,29 @@
         "url": "https://mirror.nju.edu.cn/git/nixpkgs.git"
       }
     },
+    "nixpkgs-stable": {
+      "locked": {
+        "lastModified": 1782847189,
+        "narHash": "sha256-twXPFqFsrrY5r28Zh7Homgcp2gUMBgQ6WDS98Q/3xFI=",
+        "ref": "nixos-25.11",
+        "rev": "b6018f87da91d19d0ab4cf979885689b469cdd41",
+        "shallow": true,
+        "type": "git",
+        "url": "https://mirror.nju.edu.cn/git/nixpkgs.git"
+      },
+      "original": {
+        "ref": "nixos-25.11",
+        "shallow": true,
+        "type": "git",
+        "url": "https://mirror.nju.edu.cn/git/nixpkgs.git"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "niri-scratchpad-flake": "niri-scratchpad-flake",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "nixpkgs-stable": "nixpkgs-stable"
       }
     },
     "systems": {
