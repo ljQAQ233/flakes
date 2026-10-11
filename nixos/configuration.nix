@@ -3,6 +3,7 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 {
+  inputs,
   config,
   pkgs,
   lib,
@@ -175,6 +176,9 @@
       yazi
       kitty
       mihoro
+      (lib.mkIf (
+        config.my.wm == "niri"
+      ) inputs.niri-scratchpad-flake.packages.${pkgs.stdenv.system}.default)
     ];
     sessionVariables = {
       # i18n
