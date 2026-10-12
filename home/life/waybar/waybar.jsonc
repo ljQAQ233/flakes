@@ -3,7 +3,13 @@
   "position": "top",
   "exclusive": true,
   "height": 41,
-  "modules-left": ["custom/launcher", "hyprland/workspaces"],
+  "modules-left": ["custom/launcher", "hyprland/workspaces", "niri/workspaces"],
+  "niri/workspaces": {
+    "hide-empty": true,
+    "ignore-workspaces": [
+      "scratch",
+    ],
+  },
   "modules-center": ["clock"],
   "modules-right": ["hyprland/submap", "custom/wallpaper", "network", "battery"],
   "clock": {
