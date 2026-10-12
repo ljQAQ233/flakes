@@ -104,7 +104,8 @@
         "home-manager": "home-manager",
         "niri-scratchpad-flake": "niri-scratchpad-flake",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-stable": "nixpkgs-stable"
+        "nixpkgs-stable": "nixpkgs-stable",
+        "waybar-src": "waybar-src"
       }
     },
     "systems": {
@@ -119,6 +120,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
+        "type": "github"
+      }
+    },
+    "waybar-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1791672209,
+        "narHash": "sha256-9DNE3Yk1glCSOi/ZxiSzjc3AfEt12GzNxgaIYIaVEbU=",
+        "owner": "Alexays",
+        "repo": "Waybar",
+        "rev": "4e207a0cb51a9eb89b4245d90245721f5e39bf06",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Alexays",
+        "repo": "Waybar",
         "type": "github"
       }
     }

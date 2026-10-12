@@ -12,6 +12,11 @@
       url = "git+https://gh-proxy.com/https://github.com/gvolpe/niri-scratchpad.git?ref=main&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    waybar-src = {
+      url = "github:Alexays/Waybar";
+      inputs.nixpkgs.follows = "nixpkgs";
+      flake = false;
+    };
   };
 
   outputs =
@@ -35,7 +40,7 @@
       formatter = nixpkgs.legacyPackages.${system}.alejandra;
 
       # Your custom packages and modifications, exported as overlays
-      overlays = import ./overlays { inherit inputs; };
+      overlays = import ./overlays { inherit inputs self; };
       # Reusable nixos modules you might want to export
       # These are usually stuff you would upstream into nixpkgs
       nixosModules = import ./modules/nixos;
@@ -52,6 +57,10 @@
             { inherit my; }
           ];
         };
+      };
+
+      sources = {
+        waybar = inputs.waybar-src;
       };
 
       # Available through 'home-manager --flake .#your-username@your-hostname'

@@ -191,7 +191,6 @@
   };
 
   # gui
-  programs.waybar.enable = true;
   programs.niri.enable = (config.my.wm == "niri");
   programs.uwsm.enable = (config.my.wm == "hyprland");
   programs.hyprland.enable = (config.my.wm == "hyprland");

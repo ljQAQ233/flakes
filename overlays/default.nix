@@ -1,13 +1,12 @@
 {
   inputs,
+  self,
   ...
 }:
 {
   additions = final: _prev: import ../pkgs final.pkgs;
 
-  overrides = inputs.nixpkgs.lib.composeManyExtensions [
-    # (import ../override/example.nix)
-  ];
+  overrides = import ../overrides { inherit inputs self; };
 
   stable-pkgs = final: _prev: {
     stable-pkgs = import inputs.nixpkgs-stable {
