@@ -8,6 +8,7 @@ include "config/binds.kdl"
 include "config/cursor.kdl"
 include "config/opacity.kdl"
 include "config/scratch.kdl"
+include optional=true "autogen/cursor-theme.kdl"
 
 workspace "1"
 workspace "2"

@@ -1,7 +1,4 @@
 cursor {
-    xcursor-theme "catppuccin-mocha-dark-cursors"
-    xcursor-size 32
-
     hide-when-typing
     hide-after-inactive-ms 1000
 }
