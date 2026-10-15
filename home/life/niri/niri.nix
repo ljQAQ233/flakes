@@ -5,6 +5,7 @@
 {
   config = rec {
     home.packages = with pkgs; [
+      brightnessctl
       catppuccin-cursors
     ];
     home.pointerCursor = {
