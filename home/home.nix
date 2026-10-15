@@ -65,6 +65,7 @@ in
   };
 
   xdg.portal.enable = true;
+  xdg.portal.config.common.default = "*";
   xdg.portal.extraPortals = [
     pkgs.xdg-desktop-portal-gtk
     (lib.mkIf (config.my.wm == "hyprland") pkgs.xdg-desktop-portal-hyprland)
