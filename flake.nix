@@ -28,7 +28,6 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      my = import ./myconfig.nix;
       flakeDir = "/home/maouai233/flakes/";
     in
     {
@@ -53,8 +52,7 @@
           specialArgs = { inherit inputs; };
           modules = [
             ./nixos/configuration.nix
-            ./nixos/my-frame.nix
-            { inherit my; }
+            ./my-option.nix
           ];
         };
       };
@@ -67,12 +65,11 @@
       homeConfigurations = {
         "maouai233" = home-manager.lib.homeManagerConfiguration {
           pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          extraSpecialArgs = { inherit inputs flakeDir my; };
+          extraSpecialArgs = { inherit inputs flakeDir; };
           modules = [
             # > Our main home-manager configuration file <
             ./home/home.nix
-            ./nixos/my-frame.nix
-            { inherit my; }
+            ./my-option.nix
           ]
           ++ (import ./modules);
         };
