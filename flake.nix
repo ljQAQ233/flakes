@@ -14,7 +14,6 @@
     };
     waybar-src = {
       url = "github:Alexays/Waybar";
-      inputs.nixpkgs.follows = "nixpkgs";
       flake = false;
     };
   };
