@@ -8,7 +8,12 @@ vim.opt.termguicolors = true
 
 -- everforest
 -- catppuccin
-vim.g.mytheme = 'catppuccin'
+-- code-dark
+-- shale
+-- maple-dark
+-- sweet-fusion
+-- oc-2
+vim.g.mytheme = 'code-dark'
 
 vim.g.vimspector_enable_mappings = 'VISUAL_STUDIO'
 
