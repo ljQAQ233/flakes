@@ -12,7 +12,7 @@ return {
         },
         ignore_focus = {},
         always_divide_middle = true,
-        globalstatus = false,
+        globalstatus = true,
         refresh = {
           statusline = 1000,
           tabline = 1000,
@@ -21,7 +21,22 @@ return {
       },
       sections = {
         lualine_a = { 'mode' },
-        lualine_b = { 'branch', 'diagnostics' },
+        lualine_b = {
+          'branch',
+          'diagnostics',
+          {
+            function()
+              return vim.bo.modified and '+' or ''
+            end,
+            color = { fg = '#e5c07b', gui = 'bold' },
+          },
+          {
+            function()
+              return vim.bo.readonly and '-' or ''
+            end,
+            color = { fg = '#e06c75', gui = 'bold' },
+          },
+        },
         lualine_c = {},
         lualine_x = { 'encoding', 'fileformat', 'filetype' },
         lualine_y = { 'progress' },
