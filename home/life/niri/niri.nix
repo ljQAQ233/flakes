@@ -6,6 +6,7 @@
   config = rec {
     home.packages = with pkgs; [
       brightnessctl
+      xwayland-satellite
       catppuccin-cursors
     ];
     home.pointerCursor = {
