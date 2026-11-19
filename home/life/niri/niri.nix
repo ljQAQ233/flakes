@@ -5,6 +5,7 @@
 {
   config = rec {
     home.packages = with pkgs; [
+      helvum
       brightnessctl
       xwayland-satellite
       catppuccin-cursors

@@ -7,6 +7,8 @@
 {
   config = lib.mkIf (config.my.wm == "hyprland") {
     home.packages = with pkgs; [
+      helvum
+      brightnessctl
       catppuccin-cursors
     ];
     home.pointerCursor = {

@@ -11,7 +11,7 @@
     ],
   },
   "modules-center": ["clock"],
-  "modules-right": ["hyprland/submap", "custom/wallpaper", "network", "battery"],
+  "modules-right": ["hyprland/submap", "custom/wallpaper", "network", "wireplumber", "battery"],
   "clock": {
     "interval": 1,
     "format": "{:%I:%M %p  %A %b %d}",
@@ -42,8 +42,13 @@
     "max-length": 16,
     "tooltip": false,
   },
+  "wireplumber": {
+    "format": "󰕾 {volume}%",
+    "format-muted": "󰖁 ",
+    "on-click": "pkill helvum || helvum"
+  },
   "battery": {
-    "format": " {capacity}%",
+    "format": "{icon} {capacity}%",
     "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
     "format-charging": "󰂄 {capacity}%",
     "tooltip": true,

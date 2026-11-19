@@ -126,7 +126,7 @@ tooltip label {
 #battery.critical:not(.charging) {
   color: rgb(242, 143, 173);
 }
-#custom-powermenu {
+#wireplumber {
   color: rgb(242, 143, 173);
 }
 #tray {
