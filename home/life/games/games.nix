@@ -7,5 +7,6 @@
     cmcl
     prismlauncher
     steam
+    osu-lazer-bin
   ];
 }

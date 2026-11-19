@@ -29,6 +29,7 @@ in
           "wpsoffice"
           "steam"
           "steam-unwrapped"
+          "osu-lazer-bin"
         ];
     };
   };
