@@ -25,4 +25,8 @@ let
 in
 {
   environment.etc."profile.local".text = proxyInit;
+
+  # I want to enable my phone or vm to use the proxy too
+  networking.firewall.allowedTCPPorts = [ 7890 ];
+  networking.firewall.allowedUDPPorts = [ 7890 ];
 }
