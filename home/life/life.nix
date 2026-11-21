@@ -28,6 +28,7 @@ in
       path = "cycp1rg5.default";
       settings = {
         "sidebar.verticalTabs" = true;
+        "browser.nova.enabled" = false;
         "browser.tabs.tabmanager.enabled" = false;
       };
     };
