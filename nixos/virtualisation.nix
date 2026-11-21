@@ -8,10 +8,12 @@
     containers = {
       enable = true;
       registries = {
-        search = [
-          "docker.io"
-          "quay.io"
-        ];
+        settings = {
+          "registry" = [
+            { location = "docker.io"; }
+            { location = "quay.io"; }
+          ];
+        };
       };
     };
     podman = {

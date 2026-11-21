@@ -17,7 +17,15 @@ rustPlatform.buildRustPackage rec {
   patches = [ ./fix-sleep.patch ];
 
   cargoHash = "sha256-HwyqVJ7uvImWxqmi7NrDBfZbtwpo45sjahaU8RI12IA=";
-  nativeBuildInputs = [ pkgs.perl ];
+  buildInputs = [ pkgs.openssl ];
+  nativeBuildInputs = [
+    pkgs.pkg-config
+    pkgs.perl
+  ];
+  env = {
+    OPENSSL_NO_VENDOR = 1;
+    PKG_CONFIG_PATH = "${pkgs.openssl.dev}/lib/pkgconfig";
+  };
 
   meta = with lib; {
     description = "Mihomo CLI client on Linux. Formerly `clashrup`.";

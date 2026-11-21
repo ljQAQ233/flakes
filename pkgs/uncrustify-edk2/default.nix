@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
   };
 
   cfg_edk2 = fetchurl {
-    url = "https://github.com/tianocore/uncrustify/blob/edk2/master/etc/edk2.cfg";
-    hash = "sha256-5bK/5JnSIs4yyU+FcNxlpFjupzUYcMHqAAb1wqrpugY=";
+    url = "https://github.com/tianocore/uncrustify/blob/${version}/etc/edk2.cfg";
+    hash = "sha256-ERLy6fQN+nGTVRVqU8CF0nWDVyythoAd5GRn/1e7A5M=";
   };
 
   sourceRoot = ".";
