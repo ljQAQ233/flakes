@@ -99,6 +99,10 @@ in
 
   services.kd.enable = true;
   services.awww.enable = true;
+  services.opencode = {
+    enable = true;
+    password = "q";
+  };
 
   programs.obs-studio = {
     enable = true;
