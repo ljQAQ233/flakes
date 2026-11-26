@@ -33,9 +33,37 @@ return {
   },
   config = function()
     require('conform').setup({
+      formatters = {
+        prettier_json_reloaded = {
+          inherit = 'prettier',
+          append_args = function(_, ctx)
+            -- 没有文件名 (比如未命名 buffer) 时不做探测
+            if ctx.filename == '' then
+              return {}
+            end
+            local prettier = vim.fn.exepath('prettier')
+            if prettier == '' then
+              return {}
+            end
+            -- 找到项目的 prettier 配置就交给配置, 找不到才关闭尾逗号
+            local found = vim
+              .system(
+                { prettier, '--find-config-path', ctx.filename },
+                { text = true }
+              )
+              :wait()
+            if found.code ~= 0 then
+              return { '--trailing-comma=none' }
+            end
+            return {}
+          end,
+        },
+      },
       formatters_by_ft = {
         ['lua'] = { 'stylua' },
-        ['json'] = { 'yq' },
+        ['json'] = { 'prettier' },
+        ['jsonc'] = { 'prettier_json_reloaded' },
+        ['json5'] = { 'prettier' },
         ['yaml'] = { 'yamlfmt' },
         ['nix'] = { 'nixfmt' },
         ['rust'] = { 'rustfmt' },
@@ -47,6 +75,8 @@ return {
         local allowed = {
           'lua',
           'json',
+          'jsonc',
+          'json5',
           'yaml',
           'nix',
           'rust',
