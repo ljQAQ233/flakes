@@ -10,49 +10,8 @@ local function telescope_with_filter(func)
   func(opts_val)
 end
 
-local bchars = {
-  prompt = {
-    ' ',
-    ' ',
-    '─',
-    '│',
-    '│',
-    ' ',
-    '─',
-    '└',
-  },
-  results = {
-    '─',
-    ' ',
-    ' ',
-    '│',
-    '┌',
-    '─',
-    ' ',
-    '│',
-  },
-  preview = {
-    '─',
-    '│',
-    '─',
-    '│',
-    '┬',
-    '┐',
-    '┘',
-    '┴',
-  },
-}
-
-local bchars_full = {
-  '─',
-  '│',
-  '─',
-  '│',
-  '┌',
-  '┐',
-  '┘',
-  '└',
-}
+local bchars = require('mylib.border').compact
+local bchars_full = require('mylib.border').full
 
 return {
   'nvim-telescope/telescope.nvim',

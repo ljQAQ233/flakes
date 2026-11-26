@@ -1,5 +1,6 @@
 return {
   'nickjvandyke/opencode.nvim',
+  commit = '4851ae503585dc5142ad66a98e8952a74e1f7b3a',
   version = '*',
   keys = {
     {
@@ -19,6 +20,13 @@ return {
       mode = 'x',
     },
     {
+      '<leader>oS',
+      function()
+        require('mylib.opencode_session').select()
+      end,
+      desc = 'Select OpenCode session…',
+    },
+    {
       'go',
       function()
         return require('opencode').operator('@this ')
@@ -36,22 +44,6 @@ return {
       expr = true,
       mode = 'x',
     },
-    {
-      '<S-C-u>',
-      function()
-        require('opencode').command('session.half.page.up')
-      end,
-      desc = 'Scroll OpenCode up',
-      mode = 'x',
-    },
-    {
-      '<S-C-d>',
-      function()
-        require('opencode').command('session.half.page.down')
-      end,
-      desc = 'Scroll OpenCode down',
-      mode = 'x',
-    },
   },
   config = function()
     ---@type opencode.Opts
@@ -64,12 +56,13 @@ return {
             '--title',
             'OpenCode',
             'opencode',
-            '--port',
           }, { detach = true })
         end,
       },
     }
 
     vim.o.autoread = true -- Required for `vim.g.opencode_opts.events.reload`
+
+    require('mylib.opencode_session').setup()
   end,
 }
