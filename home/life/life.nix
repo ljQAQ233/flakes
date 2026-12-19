@@ -23,6 +23,16 @@ in
           installation_mode = "force_installed";
         };
       };
+      Preferences = {
+        "browser.nova.enabled" = {
+          Value = false;
+          Status = "locked";
+        };
+        "browser.newtabpage.activity-stream.nova.enabled" = {
+          Value = false;
+          Status = "locked";
+        };
+      };
     };
     profiles.default = {
       path = "cycp1rg5.default";

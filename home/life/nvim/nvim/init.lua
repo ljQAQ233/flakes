@@ -13,7 +13,7 @@ vim.opt.termguicolors = true
 -- maple-dark
 -- sweet-fusion
 -- oc-2
-vim.g.mytheme = 'code-dark'
+vim.g.mytheme = 'shale'
 
 vim.g.vimspector_enable_mappings = 'VISUAL_STUDIO'
 

@@ -30,6 +30,7 @@
         # env
         bun
         nodejs
+        uv
         python3Packages.python
         python3Packages.ipython
         rustc

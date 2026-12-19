@@ -209,6 +209,10 @@
     noto-fonts-cjk-sans
     nerd-fonts.jetbrains-mono
     nerd-fonts.caskaydia-mono
+    maple-mono.NF
+    ioskeley-mono.nf
+    iosevka
+    cascadia-code
   ];
   fonts.fontconfig.defaultFonts = {
     monospace = [ "JetBrainsMono Nerd Font" ];
