@@ -5,7 +5,6 @@ return {
     vim.api.nvim_create_autocmd({
       'WinNew',
     }, {
-      pattern = {},
       callback = function()
         local pattern = {
           'vimspector%.Watches%[%d%]',
